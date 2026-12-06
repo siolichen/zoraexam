@@ -460,6 +460,13 @@ html[data-palette="green"]{
   .think__cloud{ top:-9% !important; left:-13% !important; width:126% !important; height:122% !important; }
   .splithead h2{ font-size:min(1.6rem,5.2vw); }
 }
+
+/* 成績單：與「國考學姐的故事」頁相同（桌機有左右箭頭；手機只留點點） */
+.scorecar__dots{ display:none; }
+@media(max-width:640px){
+  .scorecar__arrow{ display:none; }
+  .scorecar__dots{ display:flex; margin:-30px 0 20px; }
+}
 </style>
 </head>
 <body>
@@ -474,7 +481,7 @@ html[data-palette="green"]{
       <a href="about.html">國考學姐的故事</a>
       <a href="coach.html">國考備考策略診斷諮詢</a>
       <a href="guide.html">國考穩定上岸系列文章</a>
-      <a href="index.html#resources">所有資源</a>
+      <a href="resources.html">所有資源</a>
       <a href="contact.html">聯絡國考學姐</a>
     </nav>
   </div>
@@ -708,14 +715,22 @@ html[data-palette="green"]{
 
     <img class="about2__pen reveal" src="assets/zora-pen.webp" alt="國考學姐 Zora 坐在筆上揮手">
 
-    <!-- 成績單輪播 -->
-    <div class="scores reveal">
-      <p class="scores__cap">歷次成績單</p>
-      <div class="carousel" id="carousel">
-        <div class="carousel__stage" id="cStage"></div>
-        <div class="carousel__dots" id="cDots"></div>
+    <!-- 成績單輪播（與「國考學姐的故事」相同呈現） -->
+    <div class="scorecar reveal" style="margin-top:60px">
+      <button class="scorecar__arrow scorecar__arrow--l" aria-label="上一張">‹</button>
+      <div class="scorecar__view" id="cStage">
+        <img src="assets/score-105gao.webp" alt="105年公務人員高等考試三級考試成績及結果通知書">
+        <img src="assets/score-105pu.webp" alt="105年公務人員普通考試成績及結果通知書">
+        <img src="assets/score-106gao.webp" alt="106年公務人員高等考試三級考試成績及結果通知書">
+        <img src="assets/score-106pu.webp" alt="106年公務人員普通考試成績及結果通知書">
+        <img src="assets/score-109di.webp" alt="109年特種考試地方政府公務人員考試三等考試成績通知">
+        <img src="assets/score-110chu.webp" alt="110年公務人員初等考試成績通知">
+        <img src="assets/score-110gao.webp" alt="110年公務人員高等考試三級考試成績通知">
       </div>
+      <button class="scorecar__arrow scorecar__arrow--r" aria-label="下一張">›</button>
     </div>
+    <div class="carousel__dots scorecar__dots" id="cDots"></div>
+    <p class="scorecar__note reveal">（歷次考試成績單，除了前2次年代久遠不見了，剩下都在這）</p>
 
     <div class="about2__quote reveal">
       <q>我不是要你照著我的方法複製。</q>
@@ -950,52 +965,37 @@ document.querySelectorAll('.btn-attn').forEach(function(el){bio.observe(el);});
 })();
 
 
-/* ===== 成績單輪播 ===== */
+/* ===== 成績單輪播（淡入淡出；手機版用點點＋手指滑動） ===== */
 (function(){
-  var scores=[
-    {src:'assets/score-105gao.webp', t:'105 年高考三級・教育行政'},
-    {src:'assets/score-105pu.webp',  t:'105 年普考・教育行政'},
-    {src:'assets/score-106gao.webp', t:'106 年高考三級・教育行政'},
-    {src:'assets/score-106pu.webp',  t:'106 年普考・教育行政'},
-    {src:'assets/score-109di.webp',  t:'109 年地方特考三等・人事行政'},
-    {src:'assets/score-110chu.webp', t:'110 年初等考・一般行政'},
-    {src:'assets/score-110gao.webp', t:'110 年高考三級・人事行政'}
-  ];
-  var stage=document.getElementById('cStage'), dotsW=document.getElementById('cDots');
-  if(!stage) return;
-  var i=0, timer=null;
-  scores.forEach(function(s,idx){
-    var b=document.createElement('button'); b.className='carousel__dot'+(idx===0?' on':'');
-    b.setAttribute('aria-label','第 '+(idx+1)+' 張');
-    b.addEventListener('click',function(){ go(idx); reset(); });
-    dotsW.appendChild(b);
+  var view=document.getElementById('cStage'), dotsW=document.getElementById('cDots');
+  if(!view) return;
+  var imgs=view.querySelectorAll('img'), i=0, timer=null, inView=false;
+  imgs.forEach(function(img,idx){
+    img.style.cursor='zoom-in';
+    img.addEventListener('click',function(){ openLB(img.getAttribute('src')); });
+    var d=document.createElement('button'); d.type='button'; d.className='carousel__dot'+(idx===0?' on':'');
+    d.setAttribute('aria-label','第 '+(idx+1)+' 張');
+    d.addEventListener('click',function(){ show(idx); reset(); });
+    dotsW.appendChild(d);
   });
   var dots=dotsW.querySelectorAll('.carousel__dot');
-  function render(){
-    stage.innerHTML='';
-    var img=document.createElement('img');
-    img.src=scores[i].src; img.alt=scores[i].t+'・成績單';
-    img.addEventListener('click',function(){ openLB(scores[i].src); });
-    stage.appendChild(img);
-    dots.forEach(function(d,k){ d.classList.toggle('on',k===i); });
-  }
-  function go(n){ i=(n+scores.length)%scores.length; render(); }
-  function next(){ go(i+1); } function prev(){ go(i-1); }
-  var inView=false;
-  function start(){ if(timer||!inView) return; timer=setInterval(next,4000); }
+  imgs[0].classList.add('on');
+  function show(n){ imgs[i].classList.remove('on'); dots[i].classList.remove('on'); i=(n+imgs.length)%imgs.length; imgs[i].classList.add('on'); dots[i].classList.add('on'); }
+  function start(){ if(timer||!inView) return; timer=setInterval(function(){ show(i+1); },5000); }
   function stop(){ if(timer){ clearInterval(timer); timer=null; } }
   function reset(){ stop(); start(); }
-  /* 手指左右滑動切換（沒有滑動時照常自動輪播） */
+  document.querySelector('.scorecar__arrow--l').addEventListener('click',function(){ show(i-1); reset(); });
+  document.querySelector('.scorecar__arrow--r').addEventListener('click',function(){ show(i+1); reset(); });
+  var car=document.querySelector('.scorecar');
+  car.addEventListener('mouseenter',stop);
+  car.addEventListener('mouseleave',start);
   var sx=null;
-  stage.addEventListener('touchstart',function(e){ sx=e.touches[0].clientX; },{passive:true});
-  stage.addEventListener('touchend',function(e){
+  view.addEventListener('touchstart',function(e){ sx=e.touches[0].clientX; },{passive:true});
+  view.addEventListener('touchend',function(e){
     if(sx===null) return; var dx=e.changedTouches[0].clientX-sx; sx=null;
-    if(Math.abs(dx)>40){ if(dx<0) next(); else prev(); reset(); }
+    if(Math.abs(dx)>40){ show(dx<0?i+1:i-1); reset(); }
   },{passive:true});
-  var car=document.getElementById('carousel');
-  car.addEventListener('mouseenter',stop); car.addEventListener('mouseleave',start);
-  render();
-  /* 讀者捲到成績單時才開始自動輪播，離開畫面就暫停 */
+  /* 捲到成績單時才開始自動輪播，離開畫面就暫停 */
   if('IntersectionObserver' in window){
     new IntersectionObserver(function(es){ es.forEach(function(e){ inView=e.isIntersecting; if(inView) start(); else stop(); }); },{threshold:.35}).observe(car);
   } else { inView=true; start(); }
