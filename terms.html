@@ -24,7 +24,7 @@
 .lhero p{ color:var(--ink-soft); font-size:1.04rem; }
 .legal{ display:grid; grid-template-columns:240px 1fr; gap:56px; padding:54px 0 0; }
 .toc{ position:sticky; top:96px; align-self:start; }
-.toc h4{ font-size:.78rem; letter-spacing:.18em; text-transform:uppercase; color:var(--coral); margin-bottom:14px; }
+.toc h4, .toc__label{ margin-top:0; font-weight:900; line-height:1.35; font-size:.78rem; letter-spacing:.18em; text-transform:uppercase; color:var(--coral); margin-bottom:14px; }
 .toc ol{ list-style:none; margin:0; padding:0; display:grid; gap:4px; counter-reset:t; }
 .toc a{ display:block; padding:9px 14px; border-radius:11px; color:var(--ink-soft); font-size:.94rem; font-weight:500; transition:.2s; }
 .toc a:hover, .toc a.on{ background:var(--card); color:var(--forest); box-shadow:var(--sh-sm); }
@@ -52,6 +52,7 @@
     <nav class="links" id="links">
       <a href="index.html">首頁</a>
       <a href="about.html">國考學姐的故事</a>
+      <a href="coach.html">國考備考策略診斷諮詢</a>
       <a href="guide.html">國考穩定上岸系列文章</a>
       <a href="index.html#resources">所有資源</a>
       <a href="contact.html">聯絡國考學姐</a>
@@ -71,7 +72,7 @@
 <div class="wrap">
   <div class="legal">
     <aside class="toc">
-      <h4>目錄</h4>
+      <p class="toc__label">目錄</p>
       <ol>
         <li><a href="#s1" class="on">1・條款的接受</a></li>
         <li><a href="#s2">2・服務內容</a></li>
@@ -166,8 +167,8 @@
         <p style="margin-top:18px;">停止無效努力，穩穩走向上榜的個人經驗分享。非本科系、全自學、多次報考 0 落榜，陪你打造穩定上榜的體質。</p>
         <div class="soc"><a href="#"><span>💬</span> LINE 官方帳號</a><a href="#"><span>＠</span> Threads</a></div>
       </div>
-      <div><h4>網站導覽</h4><div class="footer__links"><a href="index.html">首頁</a><a href="consultation.html">國考高效上岸諮詢</a><a href="https://zora-7.kit.com/profile?_gl=1*zb73t7*_gcl_aw*R0NMLjE3ODQwMzY2NjQuQ2p3S0NBand2TmZTQmhCaUVpd0F5YUdNQ2J4dkpoNUtqRm11SXFZOWlBRXY5Rm45UnktOGdZdGRLakhrLXdnZlBscy15am9rZTNSSEJSb0NQWUlRQXZEX0J3RQ" target="_blank" rel="noopener">訂閱電子報</a><a href="consultation.html#booking">預約諮詢</a></div></div>
-      <div><h4>條款與隱私</h4><div class="footer__links"><a href="terms.html">服務條款</a><a href="privacy.html">隱私權政策</a></div></div>
+      <div><p class="footer__label">網站導覽</p><div class="footer__links"><a href="index.html">首頁</a><a href="coach.html">國考備考策略診斷諮詢</a><a href="https://zora-7.kit.com/profile?_gl=1*zb73t7*_gcl_aw*R0NMLjE3ODQwMzY2NjQuQ2p3S0NBand2TmZTQmhCaUVpd0F5YUdNQ2J4dkpoNUtqRm11SXFZOWlBRXY5Rm45UnktOGdZdGRLakhrLXdnZlBscy15am9rZTNSSEJSb0NQWUlRQXZEX0J3RQ" target="_blank" rel="noopener">訂閱電子報</a><a href="coach.html#action">預約諮詢</a></div></div>
+      <div><p class="footer__label">條款與隱私</p><div class="footer__links"><a href="terms.html">服務條款</a><a href="privacy.html">隱私權政策</a></div></div>
     </div>
     <div class="footer__base"><span>© 2026 國考學姐 ・ 穩定上岸指南. All rights reserved.</span><span>停止無效努力，穩穩走向上榜。</span></div>
   </div>
@@ -181,5 +182,6 @@ const tocLinks=[...document.querySelectorAll('.toc a')], secs=[...document.query
 const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){const id=e.target.id; tocLinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));}})},{rootMargin:'-20% 0px -70% 0px'});
 secs.forEach(s=>io.observe(s));
 </script>
+<script src="assets/reveal.js"></script>
 </body>
 </html>

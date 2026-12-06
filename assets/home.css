@@ -46,7 +46,7 @@ body{
 }
 img{ max-width:100%; display:block; }
 a{ color:inherit; text-decoration:none; }
-h1,h2,h3,h4{ margin:0; font-weight:700; line-height:1.55; letter-spacing:.02em; }
+h1,h2,h3,h4,h5,h6{ margin:0; font-weight:700; line-height:1.55; letter-spacing:.02em; }
 p{ margin:0; text-wrap:pretty; }
 .serif{ font-family:var(--serif); font-weight:700; }
 
@@ -86,8 +86,8 @@ p{ margin:0; text-wrap:pretty; }
 /* =================== SIMPLE SUBPAGE (about/resources/contact) =================== */
 .pagehero{background:var(--salmon);padding:150px 0 70px;text-align:center}
 .story{max-width:760px;margin:70px auto 0}
-.story h3{color:var(--coral-text);font-size:var(--fs-h3);line-height:1.6;margin:48px 0 18px}
-.story h3:first-child{margin-top:0}
+.story h2{color:var(--coral-text);font-size:var(--fs-h3);line-height:1.6;margin:48px 0 18px}
+.story h2:first-child{margin-top:0}
 .story p{color:var(--ink-soft);font-size:1.04rem;line-height:2.1;margin-bottom:20px}
 .story__links{list-style:none;padding:0;margin:28px 0 0;display:flex;flex-direction:column;gap:14px}
 .story__links li{color:var(--ink-soft);font-size:1rem;line-height:1.8}
@@ -107,7 +107,7 @@ p{ margin:0; text-wrap:pretty; }
 .contact2__ico svg{width:34px;height:34px}
 .contact2__label{color:var(--ink);font-size:1.02rem;line-height:1.8}
 .contact2__label b{color:var(--coral-text)}
-.contact2__btn{width:100%}
+.contact2__btn{width:100%;min-height:76px;padding:12px 26px;line-height:1.35;text-align:center;margin-top:auto}
 @media (max-width:900px){.contact2__grid{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.contact2__grid{grid-template-columns:1fr}}
 .scorecar{position:relative;max-width:780px;margin:0 auto 50px;display:flex;align-items:center;gap:16px}
@@ -395,7 +395,7 @@ p{ margin:0; text-wrap:pretty; }
   color:#E58C66; letter-spacing:.01em;
 }
 .citem__b{ padding-top:4px; }
-.citem__b h4{ color:var(--green); font-size:var(--fs-h4); font-weight:700; line-height:1.5; margin-bottom:8px; }
+.citem__b h4, .citem__b h3{ color:var(--green); font-size:var(--fs-h4); font-weight:700; line-height:1.5; margin-bottom:8px; }
 .citem__b p{ color:var(--ink); font-size:1rem; line-height:1.9; }
 .free__note{ margin-top:26px; color:var(--coral-text); font-size:.94rem; font-weight:500; }
 
@@ -539,3 +539,77 @@ p{ margin:0; text-wrap:pretty; }
 
 /* device hooks (set on load) */
 .is-mobile .reveal{ transition-duration:.6s; }
+
+/* 導覽列多了一個項目：中等寬度時收緊間距，避免換行 */
+@media (min-width:861px) and (max-width:1200px){
+  .links{ gap:16px; }
+  .links a{ font-size:.94rem; }
+}
+
+/* ConvertKit：隱藏表單下方的「Built with ConvertKit / Kit」字樣（不影響訂閱功能） */
+.formkit-powered-by-convertkit-container,
+.formkit-powered-by-convertkit,
+.formkit-powered-by{ display:none !important; }
+
+/* ===== ConvertKit 表單（原生版本）===== */
+.sr-only{ position:absolute !important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+.kitform{ display:flex; flex-wrap:wrap; gap:12px; align-items:stretch; }
+.kitform input[type=email]{ flex:1 1 220px; min-width:0; padding:15px 20px; border-radius:14px; border:1.5px solid #E3DACB; background:#fff; font-family:var(--font); font-size:1rem; color:var(--ink); }
+.kitform input[type=email]::placeholder{ color:#7A6E62; }
+.kitform input[type=email]:focus{ outline:none; border-color:var(--coral); box-shadow:0 0 0 3px rgba(203,100,64,.22); }
+.kitform button{ flex:none; }
+.kitform button:focus-visible{ outline:3px solid var(--green); outline-offset:3px; }
+.kitform button:disabled{ opacity:.7; cursor:wait; }
+.kitform--stack{ flex-direction:column; }
+.kitform--stack input[type=email], .kitform--stack button{ width:100%; flex:none; }
+.kitform.is-done input, .kitform.is-done button{ display:none; }
+.kitform .ok{ flex:1 0 100%; margin-top:0; }
+.kitform__err{ flex:1 0 100%; margin:0; color:#A3361B; font-size:.92rem; font-weight:700; }
+.about-page__form .kitform{ justify-content:center; }
+.news__form > .kitform{ flex:1 1 100%; }
+@media (max-width:560px){
+  .kitform{ flex-direction:column; }
+  .kitform input[type=email], .kitform button{ width:100%; flex:none; }
+}
+
+/* 「我不比你聰明…」改成一般段落（不是標題），維持原本粗體外觀 */
+p.about__quote{ font-weight:700; line-height:1.55; letter-spacing:.02em; }
+
+/* 首頁「穩定上岸系列文章」下方的「更多文章」按鈕 */
+.guide__more{ text-align:center; margin-top:52px; }
+
+/* ===== 手機版調整（2026-12） ===== */
+.nw{ white-space:nowrap; }
+.footer__br{ display:none; }
+.swipe-dots{ display:none; }
+@media (max-width:860px){
+  .footer__links{ justify-content:center; gap:8px 16px; }
+  .footer__br{ display:block; flex-basis:100%; height:0; }
+  .footer__links a{ font-size:.9rem; }
+}
+@media (max-width:560px){
+  /* Hero：最後一句維持一行、說明文字只在標點後換行 */
+  .hero h1{ width:100%; max-width:none; font-size:clamp(1.5rem,8.2vw,2.1rem); }
+  .hero__sub{ width:100%; max-width:none; font-size:min(1rem,4.2vw); }
+}
+@media (max-width:600px){
+  /* 學員回饋、穩定上岸文章：改成手指左右滑，下面用點點表示位置 */
+  .feedback__carousel:has([data-swipe]) .feedback__arrow{ display:none; }
+  [data-swipe]{ display:flex !important; grid-template-columns:none; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory;
+    scrollbar-width:none; -webkit-overflow-scrolling:touch; transform:none !important; transition:none; padding:4px 7% 18px; margin:0 -20px; }
+  [data-swipe]::-webkit-scrollbar{ display:none; }
+  [data-swipe] > *{ flex:0 0 86% !important; scroll-snap-align:center; }
+  [data-swipe] > .is-clone{ display:none !important; }
+  [data-swipe] > .reveal, [data-swipe] > .sr{ opacity:1 !important; transform:none !important; translate:none !important; }
+  .swipe-dots{ display:flex; justify-content:center; gap:10px; margin-top:14px; }
+  .swipe-dot{ width:9px; height:9px; padding:0; border:0; border-radius:50%; background:rgba(120,74,46,.25); cursor:pointer; transition:background .2s, transform .2s; }
+  .swipe-dot.on{ background:var(--coral); transform:scale(1.3); }
+  .feedback .swipe-dot{ background:rgba(255,255,255,.55); }
+  .feedback .swipe-dot.on{ background:#fff; }
+  .guide__more{ margin-top:30px; }
+}
+
+/* 電子報「我要訂閱」按鈕：手機版不要撐滿整排，維持按鈕本身的寬度 */
+@media (max-width:860px){
+  .news__form .kitform button, .about-page__form .kitform button{ width:auto; flex:none; align-self:flex-start; }
+}

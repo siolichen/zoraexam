@@ -68,7 +68,7 @@ body{
 }
 img{ max-width:100%; display:block; }
 a{ color:inherit; text-decoration:none; }
-h1,h2,h3,h4{ line-height:1.35; margin:0; font-weight:900; letter-spacing:.01em; }
+h1,h2,h3,h4,h5,h6{ line-height:1.35; margin:0; font-weight:900; letter-spacing:.01em; }
 p{ margin:0; text-wrap:pretty; }
 
 .wrap{ width:100%; max-width:var(--maxw); margin:0 auto; padding:0 28px; }
@@ -226,7 +226,7 @@ p{ margin:0; text-wrap:pretty; }
 }
 .footer a{ color:#E7E2D2; }
 .footer__grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:48px; }
-.footer h4{ font-size:1.16rem; color:#FBF6EA; margin-bottom:8px; }
+.footer h4, .footer__label{ font-size:1.16rem; font-weight:900; line-height:1.35; letter-spacing:.01em; margin-top:0; color:#FBF6EA; margin-bottom:8px; }
 .footer p{ color:#B9BDA8; font-size:.95rem; line-height:1.9; }
 .footer .soc{ display:flex; gap:12px; margin-top:20px; }
 .footer .soc a{
