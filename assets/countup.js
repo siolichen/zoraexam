@@ -21,7 +21,7 @@
   function run(el, delay){
     var raw = el.dataset.target, p = parts(raw);
     if (!p.nums.length) return;
-    var dur = 2200, t0 = null;
+    var dur = 1800, t0 = null;
     setTimeout(function(){
       requestAnimationFrame(function frame(t){
         if (t0 === null) t0 = t;
@@ -31,15 +31,15 @@
       });
     }, delay);
   }
-  /* 數字要進到畫面上 60% 的位置才開始跳 */
+  /* 數字一進到畫面就開始跳 */
   var io = new IntersectionObserver(function(es){
     es.forEach(function(e){
       if (!e.isIntersecting) return;
       var el = e.target, sib = el.closest('.stats') ? Array.prototype.indexOf.call(el.closest('.stats').querySelectorAll('.stat__n'), el) : 0;
       var wide = window.innerWidth > 560;
-      run(el, wide ? sib * 180 : 0);
+      run(el, wide ? sib * 120 : 0);
       io.unobserve(el);
     });
-  }, { threshold: 1, rootMargin: '0px 0px -40% 0px' });
+  }, { threshold: .6, rootMargin: '0px 0px -8% 0px' });
   els.forEach(function(el){ io.observe(el); });
 })();

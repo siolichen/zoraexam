@@ -613,3 +613,7 @@ p.about__quote{ font-weight:700; line-height:1.55; letter-spacing:.02em; }
 @media (max-width:860px){
   .news__form .kitform button, .about-page__form .kitform button{ width:auto; flex:none; align-self:flex-start; }
 }
+
+/* 由小放大的進場動效（首頁學姐照片、五維診斷表封面連同背景） */
+.js .reveal.zoom{ opacity:0; transform:scale(.55); transition:opacity .9s ease, transform 1.1s cubic-bezier(.2,.8,.2,1); transform-origin:center; }
+.js .reveal.zoom.in{ opacity:1; transform:scale(1); }

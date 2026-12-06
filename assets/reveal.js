@@ -65,6 +65,9 @@
     walk(sec.querySelector(':scope > .wrap') || sec, 0);
   });
 
+  /* 頁尾也跟著淡入 */
+  document.querySelectorAll('footer .wrap > *').forEach(function(el){ tag(el, 0); });
+
   /* 2. 原本頁面上的 .reveal 若尚未有觀察者，也一併處理 */
   var srIO = new IntersectionObserver(function(es){
     es.forEach(function(e){
@@ -76,6 +79,12 @@
     });
   }, { threshold: 0.08, rootMargin: '0px 0px -12% 0px' });
   document.querySelectorAll('.sr, .reveal:not(.in)').forEach(function(el){ srIO.observe(el); });
+  /* 捲到頁面最底時，剩下還沒出現的（例如頁尾最後一行）一次顯示 */
+  window.addEventListener('scroll', function(){
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+      document.querySelectorAll('.sr:not(.sr-in), .reveal:not(.in)').forEach(function(el){ el.classList.add('sr-in','in'); });
+    }
+  }, { passive:true });
 
   /* 3. 循環動畫：進入畫面才開始播放 */
   var animIO = new IntersectionObserver(function(es){
